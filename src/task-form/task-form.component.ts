@@ -26,12 +26,7 @@ export class TaskFormComponent implements OnInit {
 
   readonly statuses: TaskStatus[] = this.taskService.statuses;
 
-  form = this.fb.group({
-    title:       ['', [Validators.required, Validators.minLength(3)]],
-    description: [''],
-    assignUser:  ['', Validators.required],
-    status:      ['To Do' as TaskStatus, Validators.required],
-  });
+
 
   get isEditMode(): boolean {
     return this.task() !== null;
@@ -39,39 +34,14 @@ export class TaskFormComponent implements OnInit {
 
   constructor() {
     // sync form when task input changes
-    effect(() => {
-      const t = this.task();
-      if (t) {
-        this.form.patchValue({
-          title:       t.title,
-          description: t.description,
-          assignUser:  t.assignUser,
-          status:      t.status,
-        });
-      } else {
-        this.form.reset({ status: 'To Do' });
-      }
-    });
+   
   }
 
   ngOnInit(): void {}
 
   submit(): void {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      return;
-    }
-    const v = this.form.getRawValue();
-    this.onSave.emit({
-      title:       v.title!,
-      description: v.description ?? '',
-      assignUser:  v.assignUser!,
-      status:      v.status as TaskStatus,
-    });
+   
   }
 
-  isInvalid(field: string): boolean {
-    const c = this.form.get(field);
-    return !!(c?.invalid && c.touched);
-  }
+ 
 }
