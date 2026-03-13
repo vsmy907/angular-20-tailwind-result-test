@@ -1,0 +1,5 @@
+@if (viewMode() === 'list') {
+<app-task-list [tasks]="tasks()" (onCreate)="handleCreate()" />
+} @else {
+<app-task-form [task]="selectedTask()" (onCancel)="handleCancel()" />
+}
