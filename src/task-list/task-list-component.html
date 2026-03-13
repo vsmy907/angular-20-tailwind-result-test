@@ -1,4 +1,5 @@
 <div class="space-y-4">
+
   <!-- Header -->
   <div class="flex items-center justify-between">
     <h1 class="text-2xl font-bold text-gray-900">Task Manager</h1>
@@ -12,20 +13,60 @@
 
   <!-- Empty state -->
   @if (tasks().length === 0) {
-  <div
-    class="rounded border border-dashed border-gray-300 py-16 text-center text-gray-400"
-  >
-    No tasks yet. Click <strong>+ New Task</strong> to create one.
-  </div>
+    <div class="rounded border border-dashed border-gray-300 py-16 text-center text-gray-400">
+      No tasks yet. Click <strong>+ New Task</strong> to create one.
+    </div>
   }
 
   <!-- Table -->
   @if (tasks().length > 0) {
-  <div class="overflow-hidden rounded-lg border border-gray-200 shadow-sm">
-    todo.... table
-  </div>
-  <p class="text-right text-xs text-gray-400">
-    Total: {{ tasks().length }} task(s)
-  </p>
+    <div class="overflow-hidden rounded-lg border border-gray-200 shadow-sm">
+      <table class="w-full border-collapse text-sm">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="border-b border-gray-200 px-4 py-3 text-left font-semibold text-gray-600">#</th>
+            <th class="border-b border-gray-200 px-4 py-3 text-left font-semibold text-gray-600">Title</th>
+            <th class="border-b border-gray-200 px-4 py-3 text-left font-semibold text-gray-600">Description</th>
+            <th class="border-b border-gray-200 px-4 py-3 text-left font-semibold text-gray-600">Assign User</th>
+            <th class="border-b border-gray-200 px-4 py-3 text-left font-semibold text-gray-600">Status</th>
+            <th class="border-b border-gray-200 px-4 py-3 text-left font-semibold text-gray-600">Created At</th>
+            <th class="border-b border-gray-200 px-4 py-3 text-left font-semibold text-gray-600">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (task of tasks(); track task.id; let i = $index) {
+            <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+              <td class="px-4 py-3 text-gray-500">{{ i + 1 }}</td>
+              <td class="px-4 py-3 font-medium text-gray-900">{{ task.title }}</td>
+              <td class="px-4 py-3 text-gray-600 max-w-xs truncate">{{ task.description }}</td>
+              <td class="px-4 py-3 text-gray-700">{{ task.assignUser }}</td>
+              <td class="px-4 py-3">
+                <span
+                  class="rounded-full px-2 py-1 text-xs font-medium"
+                  [class]="statusClass(task.status)"
+                >
+                  {{ task.status }}
+                </span>
+              </td>
+              <td class="px-4 py-3 text-gray-500">{{ task.createdAt | date: 'dd MMM yyyy' }}</td>
+              <td class="px-4 py-3">
+                <div class="flex gap-2">
+                  <button
+                    (click)="onEdit.emit(task)"
+                    class="rounded px-3 py-1 text-xs font-medium text-blue-600 hover:bg-blue-50"
+                  >Edit</button>
+                  <button
+                    (click)="onDelete.emit(task.id)"
+                    class="rounded px-3 py-1 text-xs font-medium text-red-600 hover:bg-red-50"
+                  >Delete</button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="text-right text-xs text-gray-400">Total: {{ tasks().length }} task(s)</p>
   }
+
 </div>

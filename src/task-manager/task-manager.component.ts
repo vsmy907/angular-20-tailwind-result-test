@@ -19,7 +19,7 @@ export class TaskManagerComponent {
   readonly tasks = this.taskService.tasks;
 
   // Local UI state
-  viewMode = signal<ViewMode>('list');
+  viewMode     = signal<ViewMode>('list');
   selectedTask = signal<Task | null>(null);
 
   handleCreate(): void {
@@ -41,7 +41,7 @@ export class TaskManagerComponent {
     if (current) {
       this.taskService.updateTask(current.id, data); // UPDATE
     } else {
-      this.taskService.createTask(data); // CREATE
+      this.taskService.createTask(data);             // CREATE
     }
     this.viewMode.set('list');
     this.selectedTask.set(null);

@@ -1,5 +1,14 @@
 @if (viewMode() === 'list') {
-<app-task-list [tasks]="tasks()" (onCreate)="handleCreate()" />
-} @else {
-<app-task-form [task]="selectedTask()" (onCancel)="handleCancel()" />
-}
+    <app-task-list
+      [tasks]="tasks()"
+      (onCreate)="handleCreate()"
+      (onEdit)="handleEdit($event)"
+      (onDelete)="handleDelete($event)"
+    />
+  } @else {
+    <app-task-form
+      [task]="selectedTask()"
+      (onSave)="handleSave($event)"
+      (onCancel)="handleCancel()"
+    />
+  }
